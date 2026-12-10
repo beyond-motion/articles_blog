@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="拾读库 — 收藏过的微信公众号文章，一页读懂">
+    <meta name="theme-color" content="#f4f7f2">
+    <title>Theta：在神经网络权重上训练基础模型 — 拾读库</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23c62f36'/><text x='50' y='66' text-anchor='middle' font-size='54' fill='white'>拾</text></svg>">
+</head>
+
+<body>
+    <!-- Reading Progress Bar (detail page only) -->
+    
+<div class="progress-bar" id="progressBar"></div>
+
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="../index.html" class="nav-brand">
+                <span class="nav-brand-mark">拾</span>
+                <span class="nav-brand-text">拾读库</span>
+            </a>
+            <div class="nav-actions">
+                <button class="nav-btn desktop-only" id="searchBtn" aria-label="搜索" title="搜索">
+                    <span aria-hidden="true">⌕</span>
+                </button>
+                <button class="nav-btn desktop-only" id="themeToggle" aria-label="切换主题" title="切换主题">
+                    <span aria-hidden="true">◐</span>
+                </button>
+                <button class="nav-btn menu-toggle" id="menuToggle" aria-label="打开菜单">
+                    <span aria-hidden="true">☰</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-sidebar" id="mobileSidebar" aria-hidden="true">
+        <button class="mobile-sidebar-close" id="mobileSidebarClose" aria-label="关闭菜单">×</button>
+        <div class="mobile-nav-section">
+            <div class="mobile-nav-title">导航</div>
+            <a href="../index.html" class="mobile-theme-btn">首页</a>
+        </div>
+        <div class="mobile-nav-section">
+            <div class="mobile-nav-title">搜索</div>
+            <button class="mobile-theme-btn" id="mobileSearchBtn">搜索文章</button>
+        </div>
+        <div class="mobile-nav-section">
+            <div class="mobile-nav-title">外观</div>
+            <button class="mobile-theme-btn" id="mobileThemeToggle">深色模式</button>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="搜索文章">
+        <div class="search-container">
+            <div class="search-input-wrap">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索标题、摘要、标签或金句..."
+                    autocomplete="off">
+                <button class="search-close" id="searchClose" aria-label="关闭搜索">Esc</button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <div class="search-hint">输入关键词开始搜索</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    
+<div class="detail-wrapper">
+    <!-- Top Bar: Back + Share -->
+    <div class="detail-top-bar">
+        <a href="../index.html" class="back-link">
+            <span aria-hidden="true">←</span>
+            返回首页
+        </a>
+        <button class="share-btn" id="shareBtn">
+            分享
+        </button>
+    </div>
+
+    <!-- Article -->
+    <article class="detail-container" id="articleContent">
+        <!-- Meta -->
+        <div class="detail-meta">
+            
+            
+            <span class="detail-reading-time">约 1 分钟阅读</span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="detail-title">Theta：在神经网络权重上训练基础模型</h1>
+
+        <!-- Digest -->
+        
+        <section class="digest-panel">
+            
+            
+            
+            <a class="source-link" href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener">
+                <span>查看原文</span>
+                <strong>原文链接</strong>
+            </a>
+            
+        </section>
+        
+
+        <!-- Review -->
+        
+        <div class="detail-review">
+            <strong>点评</strong>旧认知是基础模型只在大规模文本或图像上预训练；这篇材料提示，可以把权重本身当作数据模态，形成“编码—采样—解码”的新接口。可迁移场景包括：权重压缩与合并、模型编辑与微调替代、按需生成小模型、模型血缘与相似度分析。但社区证据也提醒我们，权重空间方法的收益可能随规模递减：35B 上的回报低于 0.8B。下一步可验证：Theta 的训练数据中，微调模型占比多少；潜空间采样出的网络在标准基准上与同规模从零训练的模型相差多少；以及权重空间编程的收益随参数量变化的曲线。
+        </div>
+        
+
+        <!-- Table of Contents -->
+        
+
+        <!-- Content -->
+        <div class="content-section-label">正文整理</div>
+        <div class="detail-content">
+            <p>Theta 是一个主张直接在神经网络权重上训练的基础模型提案，发布方把它描述为变分自编码器：先将权重编码进潜空间，再从潜空间采样解码出可运行网络，理论上可能让传统训练变得不再必要。它在 5 万个网络、1700 亿个权重 token 上训练。社区质疑集中在两点：把变分自编码器称作“基础模型”是否准确，以及能否扩展到大模型；有评论者称，该方法在 35B 模型上的效果不及 0.8B，并且尚未在 3B 以上验证。由于缺少完整技术细节与独立验证，其范式地位仍不确定。</p>
+        </div>
+    </article>
+
+    <!-- Prev / Next Navigation -->
+    
+    <nav class="article-nav">
+        
+        <a href="reczz28jcocwwBuI.html" class="article-nav-link prev">
+            <span class="article-nav-label">← 上一篇</span>
+            <span class="article-nav-title">dbshare.town 在 AT Protocol 上发布 SQLite 数据库</span>
+        </a>
+        
+        
+        <a href="reczz28jcoHLIama.html" class="article-nav-link next">
+            <span class="article-nav-label">下一篇 →</span>
+            <span class="article-nav-title">用 Grok Bot 用来做爆款以及选题监控太牛逼了。 我以前用了蛮多的工具来做选题分析，有大V开源的，有网上很火的。 用着一时爽，一直用，可就没那么爽了。 几个问题吧，对于监控规则和热点选题的把控，这个别人的工具不一定能完全符合你的要求。 比如，人家说，哥们，最近这个 Agent 很牛逼啊，能帮做黑白帽测试自回归验证，贼牛逼，这个选题一定不错，去写吧，去拍吧。 我靠，你如果受众不是开发者，你搞这个有个鸡毛用啊。 然后一顿收集热点，每天给你推的信息，你都认真看了吗？反正我是看了个锤子，我基本都是让我的AI看。 纯AI看也没啥软用，他第一时间看到了，但落点的把控它没办法替你决策。如果没有你的足够多的上下文，给你的一些建议你基本都是瞎扯。 所以，我觉得对于热点监控以及爆款选题，你能用自己的Agent来做最好了，最好是那个有你上下文足够懂你的 Agent。 鄙人最近焦虑的一比，但也没躺着没闲着，做了大量的工作。 一个是搜集我活到现在的所有上下文，把它给到Agent，小到我在小学暗恋了哪个女孩子，大到我得了那些荣誉。 无论是健康还是生活各大方面都做了全方位的打通，我发现我现在的 Caude 强</span>
+        </a>
+        
+    </nav>
+    
+
+    <!-- Footer -->
+    <footer class="site-footer" style="margin-top: 48px;">
+        <p>© 2026 拾读库 · 由 <a href="https://www.feishu.cn" target="_blank">飞书多维表格</a> 驱动</p>
+    </footer>
+</div>
+
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Article Data for Search (injected by templates) -->
+    
+
+    <script src="../static/js/main.js"></script>
+</body>
+
+</html>
