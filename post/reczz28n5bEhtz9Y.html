@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="拾读库 — 收藏过的微信公众号文章，一页读懂">
     <meta name="theme-color" content="#f4f7f2">
-    <title>淘宝已售2000多件的AI婚纱照，做法开源了 — 拾读库</title>
+    <title>比 Remotion 快 30 倍！这个 Rust 开源视频渲染框架，让 AI Agent 替你 vibe 剪视频 — 拾读库</title>
     <link rel="stylesheet" href="../static/css/style.css">
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23c62f36'/><text x='50' y='66' text-anchor='middle' font-size='54' fill='white'>拾</text></svg>">
@@ -96,7 +96,7 @@
         </div>
 
         <!-- Title -->
-        <h1 class="detail-title">淘宝已售2000多件的AI婚纱照，做法开源了</h1>
+        <h1 class="detail-title">比 Remotion 快 30 倍！这个 Rust 开源视频渲染框架，让 AI Agent 替你 vibe 剪视频</h1>
 
         <!-- Digest -->
         
@@ -104,7 +104,7 @@
             
             
             
-            <a class="source-link" href="https://mp.weixin.qq.com/s?__biz=MzUxODUwMjc5NQ==&amp;mid=2247485849&amp;idx=1&amp;sn=371b5c0d0c42c96e9d32ff7bfe0a0c4b&amp;chksm=f84da21f6561b290e19dd903cd799c92c1044bd81bebec9dade91c9425ad84945bc22377bd15" target="_blank" rel="noopener">
+            <a class="source-link" href="https://mp.weixin.qq.com/s?__biz=Mzg2MjIyMjQ2Ng==&amp;mid=2247499326&amp;idx=2&amp;sn=b64a1f57dbd579c7ad12c18955109b6d&amp;chksm=cfe26510429a304cf9f29b3f9dd347c541196adf3217ba26634e6df1fde0a143a6da93094a4b" target="_blank" rel="noopener">
                 <span>查看原文</span>
                 <strong>原文链接</strong>
             </a>
@@ -115,7 +115,7 @@
         <!-- Review -->
         
         <div class="detail-review">
-            <strong>点评</strong>旧认知是“AI 出图工具越强，成品越自动”；读完会改为：真正稀缺的是把专业流程拆成可执行步骤的方法论，模型只是下游执行者。可迁移场景很广：写真、产品图、短视频分镜、电商详情页、甚至任何“需要一组风格统一又不雷同的系列产出”的任务，都可以先做分镜表再逐条生成。下一步可验证：用同一风格跑一遍分镜表与“一句话出九张”的对比，看姿势重复率与可用率差异；并检验换模型后提示词是否仍然稳定，从而判断价值到底在剧本还是在模型。
+            <strong>点评</strong>最大的认知增量是：视频渲染的瓶颈不在表达力而在“抽象选错了”——把每一帧当成浏览器截图，就等于把矢量信息降级成位图再做一遍无用功；把每一帧还原成 SVG 树，速度与分辨率无关性就是架构红利而非优化技巧。其次，AI 时代工具的设计目标正在从“人机交互”转向“Agent 可写、人可验收”，实时预览窗口的角色从创作界面变成验收界面。可迁移到任何“代码生成内容”的场景：图形、PPT、报表、动效，都应优先选可声明、可编译、可预览的中间表示。下一步可验证：在 CI 里用 CPU 后端导出单帧；用 skills add 给 Agent 安装技能包，让它产出 30 秒视频；实测与 Remotion 同素材的渲染耗时差。
         </div>
         
 
@@ -125,7 +125,7 @@
         <!-- Content -->
         <div class="content-section-label">正文整理</div>
         <div class="detail-content">
-            <p>淘宝一家店做 AI 婚纱照定制，已售 2000 多件；有人把这门生意的底层做法拆出来开源到 GitHub（wenyachen/ai-wedding-photo-skill，MIT 协议，163 星）。它不直接出图，而是先产出一张导演式分镜表：按选定风格设计 6-9 个分镜的景别、互动、动作、表情、构图，再为每个分镜写独立提示词逐张生图，避免姿势雷同。内置九种风格与九宫格参考图，兼容 OpenAI Images、Midjourney、Nano Banana、即梦、豆包等模型。作者强调：2000 件是淘宝销量而非仓库星数，它给的是剧本，不是成品。</p>
+            <p>开源项目 fframes 是一个用 Rust 代码渲染视频的框架，作者是 Node 生态知名库 file-type 的作者 dmtrKovalenko。它的核心设定是“每一帧都是一棵 SVG 树”：由 Rust 函数配合 svgr! 宏生成，再经 GPU（Metal/Vulkan）渲染和硬件编码器输出视频。官方 benchmark 称比 Remotion 快 30 倍以上，因为它省去了 headless Chrome 逐帧截图。框架内置声明式关键帧 timeline! 宏、原生实时预览窗口、Lottie、3D、WGSL 着色器、逐词字幕等能力，并提供 npx skills add 一键为 Claude Code 等 Agent 安装技能包。项目 MIT 协议、6.5k Stars、迭代活跃，但需要一定 Rust 与 SVG 基础，构建链路较重。</p>
         </div>
     </article>
 
@@ -133,15 +133,15 @@
     
     <nav class="article-nav">
         
-        <a href="reczz28mnEs8eVby.html" class="article-nav-link prev">
+        <a href="reczz28nBjuMiz6K.html" class="article-nav-link prev">
             <span class="article-nav-label">← 上一篇</span>
-            <span class="article-nav-title">OpenCode v2.6.0 以原生 Rust 替换 Electron</span>
+            <span class="article-nav-title">Google 宣布推出 Gemini Helium 模型</span>
         </a>
         
         
-        <a href="reczz28mnCb23geO.html" class="article-nav-link next">
+        <a href="reczz28mzUyOKkbS.html" class="article-nav-link next">
             <span class="article-nav-label">下一篇 →</span>
-            <span class="article-nav-title">微信公众平台环境异常验证提示</span>
+            <span class="article-nav-title">微信公众号文章（标题待确认）</span>
         </a>
         
     </nav>
